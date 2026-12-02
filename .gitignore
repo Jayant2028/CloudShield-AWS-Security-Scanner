@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.db
+*.db-*
+*.db.key
+*.sqlite
+*.sqlite-*
+*.sqlite.key
+*.key
+reports/
+.env
+.env.*
+!.env.example

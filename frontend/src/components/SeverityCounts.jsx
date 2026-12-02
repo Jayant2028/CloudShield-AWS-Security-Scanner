@@ -1,0 +1,1 @@
+const levels=['Critical','High','Medium','Low'];export default function SeverityCounts({summary={}}){return <div className="counts">{levels.map(l=><div className={'count sev-'+l.toLowerCase()} key={l}><span>{l}</span><b>{summary[l]??0}</b><small>findings</small></div>)}</div>}

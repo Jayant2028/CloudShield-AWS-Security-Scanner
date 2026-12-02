@@ -1,0 +1,7 @@
+import { database as conn } from '../db/database.js';
+import { compareScans } from './engine.js';
+const decode=r=>({...JSON.parse(r.result),id:r.id});
+// NULL owner is reserved for local CLI/legacy results; website always supplies its authenticated user ID.
+export function saveScan(result,userId=null){const previous=conn().prepare('SELECT id,result FROM scans WHERE user_id IS ? ORDER BY id DESC').iterate(userId);for(const row of previous){const comparison=compareScans(result,decode(row));if(comparison){result.comparison=comparison;break;}}const info=conn().prepare('INSERT INTO scans(started_at,duration_s,result,user_id) VALUES (?,?,?,?)').run(result.started_at,result.duration_s,JSON.stringify(result),userId);return Number(info.lastInsertRowid);}
+export function listScans(limit=50,offset=0,userId=null){return conn().prepare('SELECT id,result FROM scans WHERE user_id IS ? ORDER BY id DESC LIMIT ? OFFSET ?').all(userId,limit,offset).map(row=>{const {id,started_at,duration_s,summary,mode,status,score,regions,resources}=decode(row);return {id,started_at,duration_s,summary,mode:mode??'legacy',status:status??'unknown',score:score??null,regions:regions??[],resource_count:resources?.length??null};});}
+export function getScan(id,userId=null){if(!Number.isSafeInteger(id))return null;const r=conn().prepare('SELECT id,result FROM scans WHERE id=? AND user_id IS ?').get(id,userId);return r?decode(r):null;}

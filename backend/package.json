@@ -1,0 +1,30 @@
+{
+  "name": "cloud-misconfig-scanner-backend",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scan": "node main.js scan",
+    "serve": "node main.js serve",
+    "test": "node --test tests/*.test.js",
+    "start": "node main.js serve",
+    "demo": "node main.js scan --mode demo",
+    "test:integration": "node --test tests/integration/aws-mocks.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudtrail": "^3.600.0",
+    "@aws-sdk/client-ec2": "^3.600.0",
+    "@aws-sdk/client-iam": "^3.600.0",
+    "@aws-sdk/client-rds": "^3.600.0",
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@aws-sdk/credential-providers": "^3.600.0",
+    "express": "^4.19.2",
+    "@aws-sdk/client-sts": "^3.600.0"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

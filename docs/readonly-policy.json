@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "s3:GetBucketAcl",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:GetBucketPolicyStatus",
+        "iam:GetAccountSummary",
+        "iam:ListUsers",
+        "iam:ListMFADevices",
+        "iam:GetLoginProfile",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeVolumes",
+        "rds:DescribeDBInstances",
+        "cloudtrail:DescribeTrails",
+        "cloudtrail:GetTrailStatus",
+        "s3:GetBucketVersioning",
+        "s3:GetBucketLogging",
+        "s3:GetBucketOwnershipControls",
+        "iam:GetAccountPasswordPolicy",
+        "iam:ListAccessKeys",
+        "ec2:DescribeInstances",
+        "ec2:GetEbsEncryptionByDefault",
+        "ec2:DescribeSnapshots",
+        "ec2:DescribeSnapshotAttribute",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeFlowLogs"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
